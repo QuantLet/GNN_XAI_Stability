@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+GNNXAI_ieee_paired/data/
+GNNXAI_ieee_paired/results/
+GNNXAI_ieee_paired/models/
+GNNXAI_ieee_paired/elliptic_refits/checkpoints/
+GNNXAI_ieee_paired/elliptic_refits/results/

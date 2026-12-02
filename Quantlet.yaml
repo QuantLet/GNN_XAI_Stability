@@ -1,9 +1,7 @@
-Name of Quantlet: 'GNN_XAI_Stability'
-Published in: 'Do Graph Embeddings Stabilize SHAP? A Controlled Decomposition under Distribution Shift (submitted, Expert Systems with Applications)'
-Description: 'Do Graph Embeddings Stabilize SHAP? A Controlled Decomposition under Distribution Shift. A per-feature SHAP attribution-stability diagnostic: Jensen-Shannon divergence across random and temporal validation regimes, block-bootstrap intervals, a paired block-permutation procedure with Benjamini-Hochberg adjustment, and a leave-one-out pairwise re-seeded null band (mean ~40% at nominal alpha=0.05). Read against that empirical null the graph-augmented hybrids do NOT stabilize SHAP above training-RNG noise for either XGBoost or CatBoost; nested negative controls show a covariance-matched random embedding reproduces and even exceeds the hybrid null-level movement, so no graph-information channel beyond embedding covariance is detected. The same re-seeded-null discipline retires the study one apparent positive result --- a single-fit CatBoost calibration (ECE) reduction that does not survive re-fitting under twenty training seeds --- so neither the stability axis nor the calibration axis shows a graph effect. A cautionary negative-control audit, validated on IEEE-CIS Fraud Detection with heterogeneous GraphSAGE embeddings and replicated on the Elliptic Bitcoin transaction dataset.'
-Keywords: 'XAI, SHAP attribution stability, distribution shift, graph neural networks, GraphSAGE, permutation diagnostics, negative control, null calibration, covariance-matched control, fraud detection, IEEE-CIS, Elliptic, block bootstrap, BH-FDR'
-See also: 'Diaconu and Pele 2026, XAI in Financial Fraud Detection'
-Author: 'Delia Diaconu, Daniel Traian Pele'
-Submitted: '2026-06-02'
-Datafile: 'IEEE-CIS Fraud Detection (Kaggle, public): train_transaction.csv, train_identity.csv. Elliptic Bitcoin Dataset (Kaggle, public): elliptic_txs_features.csv, elliptic_txs_classes.csv, elliptic_txs_edgelist.csv.'
-Output: 'results/tables/T1-T8, results/tables/T_null_calibration.csv, results/tables/T_covmatched_control.csv, results/figures/F1-F10, stability/*.parquet'
+Name of Quantlet: "GNN_XAI_Stability"
+Published in: "Attribution Scale and SHAP Stability Rankings in Fraud Detection (manuscript)"
+Description: "Replication code and aggregate data for paired SHAP stability comparisons on IEEE-CIS and fixed-training refits on IEEE-CIS and Elliptic. Includes attribution-scale checks, matched Gaussian controls, local feature rankings and temporal predictive comparisons."
+Keywords: "SHAP, explanation stability, fraud detection, GraphSAGE, IEEE-CIS, Elliptic, Wasserstein distance, Jensen-Shannon divergence"
+Author: "Ioana Delia Diaconu, Daniel Traian Pele"
+Datafile: "Aggregate reference data in GNNXAI_ieee_paired/reference and GNNXAI_ieee_paired/elliptic_refits. Original transaction data from Kaggle."
+Output: "Numerical tables, diagnostic figures and replication checks for the current manuscript."

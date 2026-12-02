@@ -25,7 +25,7 @@ def distances(random, temporal):
 def write_scale_table(data, table_dir, common=None):
     lines = [r"\begin{tabular}{lrrr}", r"\toprule", r"Scale and comparator & Mean difference & 95\% interval & Positive runs\\", r"\midrule"]
     for scale in ("raw", "normalized"):
-        for arm, label in (("tab", "tabular"), ("cov", "Gaussian")):
+        for arm, label in (("tab", "Tabular"), ("cov", "Gaussian")):
             delta = data[f"{scale}_hyb"] - data[f"{scale}_{arm}"]
             mean = delta.mean()
             half = stats.t.ppf(.975, len(delta)-1) * delta.sem()
@@ -40,7 +40,7 @@ def write_scale_table(data, table_dir, common=None):
             raise ValueError("Mismatched common-scale seeds")
         mean = common.mean()
         half = stats.t.ppf(.975, len(common) - 1) * common.sem()
-        lines.append(f"Common scale, tabular & {mean:+.4f} & "
+        lines.append(f"Common scale, Tabular & {mean:+.4f} & "
                      f"$[{mean-half:+.4f},{mean+half:+.4f}]$ & "
                      f"{(common > 0).sum()}/{len(common)}" + r"\\")
     lines.extend([r"\bottomrule", r"\end{tabular}"])
@@ -71,8 +71,11 @@ def run(directory, table_dir):
     data = pd.DataFrame(rows).set_index("seed")
     data.to_csv(directory / "wasserstein_by_seed.csv")
     write_scale_table(data, table_dir)
-    figure_dir = table_dir.parent / "figures"
-    figure_dir.mkdir(exist_ok=True)
+    write_scale_figure(data, table_dir.parent / "figures")
+
+
+def write_scale_figure(data, figure_dir):
+    figure_dir.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(2, 1, figsize=(6.25, 3.8), sharex=True, layout="constrained")
     for ax, scale, label in zip(axes, ("raw", "normalized"),
                                 ("Raw difference (SHAP units)", "Normalized difference")):
@@ -83,6 +86,7 @@ def run(directory, table_dir):
         ax.spines[["top", "right"]].set_visible(False)
         ax.tick_params(labelsize=8)
         ax.margins(y=0.23)
+    fig.supylabel("Wasserstein distance (hybrid minus tabular)", fontsize=9)
     axes[-1].set_xticks([201, 205, 210, 215, 220])
     axes[-1].set_xlabel("Training seed", fontsize=9)
     fig.savefig(figure_dir / "wasserstein_by_seed.pdf")

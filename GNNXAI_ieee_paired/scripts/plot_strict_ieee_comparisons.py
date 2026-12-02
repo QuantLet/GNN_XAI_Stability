@@ -74,8 +74,8 @@ def plot_estimates(paired, detail, figures):
         mean, lo, hi = paired_estimate(values)
         ax.errorbar(mean, y-0.32, xerr=[[mean-lo], [hi-mean]], fmt="D", color=rust,
                     ms=5, capsize=3, lw=1.7)
-    ax.set(yticks=[0,1], yticklabels=["Tabular baseline","Gaussian control"],
-           ylim=(-0.58,1.42), xlabel="Difference in mean JS divergence (graph minus comparator, nats)")
+    ax.set(yticks=[0,1], yticklabels=["Tabular","Gaussian"],
+           ylim=(-0.58,1.42), xlabel="Difference in mean JS divergence (hybrid minus comparator, nats)")
     ax.tick_params(axis="y", length=0)
     fig.savefig(figures / "js_paired_refits.pdf")
     plt.close(fig)
@@ -85,7 +85,7 @@ def plot_estimates(paired, detail, figures):
         ax.plot([0, 1], np.vstack([hybrid, gaussian]), color="#bfc8cc", lw=0.9)
         ax.scatter(np.zeros(len(hybrid)), hybrid, color=navy, s=14, zorder=2)
         ax.scatter(np.ones(len(gaussian)), gaussian, color=rust, s=14, zorder=2)
-        ax.set(xticks=[0,1], xticklabels=["Graph","Gaussian"], xlim=(-.26,1.26),
+        ax.set(xticks=[0,1], xticklabels=["Hybrid","Gaussian"], xlim=(-.26,1.26),
                title="Random holdout" if split=="random" else "Forward-time holdout")
         ax.grid(axis="y", lw=.45, color="0.9")
         ax.set_axisbelow(True)

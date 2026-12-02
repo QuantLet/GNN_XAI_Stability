@@ -1,6 +1,7 @@
 Name of Quantlet: GNNXAI_ieee_paired
-Description: Replication code and aggregate data for SHAP Stability Across Random and Forward-Time Validation in Graph-Augmented Fraud Detection. Twenty paired IEEE-CIS refits, covariance-matched controls, local rankings and feature-scale checks.
-Keywords: IEEE-CIS, fraud detection, GraphSAGE, SHAP, Jensen-Shannon divergence, Wasserstein distance
-Author: Delia Diaconu, Daniel Traian Pele
-Datafile: Seed-level replication data in reference/. Original IEEE-CIS transactions are available from the Kaggle competition after acceptance of its rules.
-Output: Paired estimates, seed-level predictive scores, tables and figures.
+Published in: Attribution Scale and SHAP Stability Rankings in Fraud Detection (manuscript)
+Description: Replication code and aggregate data for paired SHAP stability comparisons on IEEE-CIS and fixed-training refits on IEEE-CIS and Elliptic. Includes attribution-scale checks, matched Gaussian controls, local feature rankings and temporal predictive comparisons.
+Keywords: SHAP, explanation stability, fraud detection, GraphSAGE, IEEE-CIS, Elliptic, Wasserstein distance, Jensen-Shannon divergence
+Author: Ioana Delia Diaconu, Daniel Traian Pele
+Datafile: Aggregate reference data in GNNXAI_ieee_paired/reference and GNNXAI_ieee_paired/elliptic_refits. Original transaction data from Kaggle.
+Output: Numerical tables, diagnostic figures and replication checks for the current manuscript.

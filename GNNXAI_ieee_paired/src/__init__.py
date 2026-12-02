@@ -1,14 +1,4 @@
-"""GNN-XAI stability pipeline.
-
-Re-implements the methodology of "Do Graph Embeddings Stabilize SHAP?
-A Controlled Decomposition under Distribution Shift" (Diaconu & Pele).
-See STATUS.md for reconstruction provenance.
-"""
-__all__ = [
-    "config", "utils", "data_prep", "splits", "graph", "gnn", "embeddings",
-    "models", "hybrid", "shap_engine", "stability", "metrics", "calibration",
-    "nulls", "elliptic", "pipeline", "viz", "tables",
-]
+"""Utilities for Attribution Scale and SHAP Stability Rankings in Fraud Detection."""
 
 # --- macOS OpenMP load order (do not remove) ---------------------------------
 # On macOS/arm64, libxgboost.dylib wants @rpath/libomp.dylib via an rpath that only

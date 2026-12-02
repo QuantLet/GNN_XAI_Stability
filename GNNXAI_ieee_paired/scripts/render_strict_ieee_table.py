@@ -5,9 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results/strict_ieee/primary"
 ROWS = [
-    ("js_hyb_minus_cov", "JS, graph minus covariance control", 5),
-    ("js_hyb_minus_tab", "JS, graph minus tabular", 5),
-    ("wasserstein_hyb_minus_tab", "Raw Wasserstein, graph minus tabular", 5),
+    ("js_hyb_minus_cov", "JS, Hybrid minus Gaussian control", 5),
+    ("js_hyb_minus_tab", "JS, Hybrid minus Tabular", 5),
+    ("wasserstein_hyb_minus_tab", "Raw Wasserstein, Hybrid minus Tabular", 5),
     ("top10_random", "Top-ten agreement difference, random", 4),
     ("top10_temporal", "Top-ten agreement difference, temporal", 4),
     ("spearman_random", "Spearman agreement difference, random", 4),

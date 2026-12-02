@@ -21,7 +21,7 @@ def main():
     archived = pd.read_csv(ref / "intervals.csv").set_index("metric").loc[metric]
     np.testing.assert_allclose([mean, mean - half, mean + half],
                                archived[["mean", "lower", "upper"]].to_numpy(dtype=float))
-    print(f"Graph minus Gaussian, mean JS over {len(differences)} refits: "
+    print(f"Hybrid minus Gaussian, mean JS over {len(differences)} refits: "
           f"{mean:+.5f} nats (95% CI {mean-half:+.5f} to {mean+half:+.5f})")
 
 

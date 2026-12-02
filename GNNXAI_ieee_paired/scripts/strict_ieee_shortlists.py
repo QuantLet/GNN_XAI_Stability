@@ -70,7 +70,7 @@ def summarize(rows, directory):
 
 def write_table(summary, path):
     lines = [r'\begin{tabular}{lrrrr}', r'\toprule',
-             r'Validation & List length & Graph & Gaussian & Difference in pp (95\% interval) \\',
+             r'Validation & List length & Hybrid & Gaussian & Difference in pp (95\% interval) \\',
              r'\midrule']
     for row in summary.itertuples():
         if row.k == 10:

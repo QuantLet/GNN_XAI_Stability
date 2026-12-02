@@ -1,4 +1,4 @@
-"""Local explanation agreement across graph initializations on the fixed R8.6 forward fold."""
+"""Local explanation agreement across graph initializations on the fixed forward-time fold."""
 from itertools import combinations
 from pathlib import Path
 import argparse

@@ -1,8 +1,10 @@
-# Reproducing the IEEE-CIS analysis
+# Replication instructions
+
+For *Attribution Scale and SHAP Stability Rankings in Fraud Detection*.
 
 The reference folder contains the reported seed-level results, the scale and CatBoost controls, and the run manifest. The original transactions are available after accepting the [IEEE-CIS competition rules](https://www.kaggle.com/competitions/ieee-fraud-detection/rules) on [Kaggle](https://www.kaggle.com/competitions/ieee-fraud-detection/data). Section 7.B restricts redistribution of those files. Download train_transaction.csv and train_identity.csv to data/raw/ for a fresh run. The manifest supplies the expected file hashes.
 
-Run `python GNNXAI_ieee_paired.py` to reproduce the primary comparison from the deposited CSVs without downloading transactions. The `reference/predictive_by_seed.csv` file contains the held-out AUC and average precision for each XGBoost fit. The published exhibit sources are under `submission/source/`.
+Run `python reproduce_tables.py` to regenerate and check Tables 2–8 from the aggregate data. Run `python GNNXAI_ieee_paired.py` to reproduce the primary comparison from the deposited CSVs without downloading transactions. The `reference/predictive_by_seed.csv` file contains the held-out AUC and average precision for each XGBoost fit. The published exhibit sources are under `submission/source/`.
 
 For a fresh run, use Python 3.13 and install requirements.txt. Run the following commands from the extracted project root, in this order:
 
@@ -16,11 +18,11 @@ For a fresh run, use Python 3.13 and install requirements.txt. Run the following
 
 The first command reruns the graph on the same 1,200 transactions with the 360 later labels flipped and all input fields fixed (seed 201, two epochs). It checks every coordinate of the historical and held-out embeddings against the unaltered run. The aggregate result is in reference/label_only_check.json. A separate perturbation changes both labels and fields to check that the historical representation stays fixed. The next two fit the models. The remaining scripts regenerate the exhibits from the saved fits. Compare the resulting CSV files in results/strict_ieee/primary with reference/. The working output and reference directories are separate to allow fresh fitting. GPU and software differences can affect numerical reproducibility.
 
-The small reference tables also permit direct inspection without retraining. To regenerate the first two figures from the reference summaries, run:
+The small reference tables also permit direct inspection without retraining. To regenerate the JS and top-ten agreement figures from the reference summaries, run:
 
     python -c "from pathlib import Path; import pandas as pd; from scripts.plot_strict_ieee_comparisons import plot_estimates; plot_estimates(pd.read_csv('reference/paired.csv',index_col='seed'),pd.read_csv('reference/plot_comparisons_by_seed.csv',index_col='seed'),Path('submission/source/figures'))"
 
-For R8, `reference/context_by_seed.csv` contains the two absolute JS levels on the primary graph/Gaussian pair's common bin edges, their difference, the share of absolute SHAP mass on the added 64 coordinates, forward-time AUC and the graph-minus-tabular Wasserstein contrast on a shared feature scale. JS averages 486 fields using 5,000 observations per regime. The mass denominator includes all inputs in the respective model and pools both regimes. AUC uses all 177,162 held-out temporal transactions. The summary gives means and pointwise Student intervals over the 20 seeds (19 degrees of freedom), conditional on the cutoff. All columns can be regenerated from the fitted checkpoints. To reproduce the summary and Table 2 from the public CSVs alone, run:
+For the paired analysis, `reference/context_by_seed.csv` contains the two absolute JS levels on the primary graph/Gaussian pair's common bin edges, their difference, the share of absolute SHAP mass on the added 64 coordinates, forward-time AUC and the graph-minus-tabular Wasserstein contrast on a shared feature scale. JS averages 486 fields using 5,000 observations per regime. The mass denominator includes all inputs in the respective model and pools both regimes. AUC uses all 177,162 held-out temporal transactions. The summary gives means and pointwise Student intervals over the 20 seeds (19 degrees of freedom), conditional on the cutoff. All columns can be regenerated from the fitted checkpoints. To reproduce the summary and Table 2 from the public CSVs alone, run:
 
     python scripts/report_ieee_context.py --directory reference --summary-only --output results/check --table-dir results/check
 
@@ -28,7 +30,7 @@ Code for the two extra normalization contrasts and the top-ten plot is in script
 
 To reproduce the exploratory top-three and top-five agreement table, run
 `python scripts/strict_ieee_shortlists.py --directory reference --summary-only --output results/check`.
-The seed-level file gives the fraction of the tabular model's leading fields retained by each alternative on the same 5,000 payments, among the original 486 fields. The script checks the ten-field result against the earlier deposit. The four shorter-list contrasts use Bonferroni simultaneous 95% intervals over paired seed differences. To recompute the overlaps from the saved SHAP arrays after fitting, omit the flags.
+The seed-level file gives the fraction of the tabular model's leading fields retained by each alternative on the same 5,000 payments, among the original 486 fields. The script checks the ten-field result against the deposited top-ten results. The four shorter-list contrasts use Bonferroni simultaneous 95% intervals over paired seed differences. To recompute the overlaps from the saved SHAP arrays after fitting, omit the flags.
 
 The first-field comparison uses the 486 shared inputs ranked by absolute SHAP value. The reference file display_by_seed.csv contains counts over the 5,000 later payments per fit and the mean absolute attribution mass per payment, pooled over the 5,000 random and 5,000 temporal observations. No transaction IDs are needed for the published summary. Reproduce it with:
 
@@ -58,7 +60,7 @@ The exploratory AUC table uses two families of contrasts. For the three XGBoost 
 
 Without arguments, the script computes CatBoost's bootstrap contrasts from the saved temporal scores, verifies day-by-day draw alignment against the archived tabular bootstrap AUC, and writes the outputs under results/strict_ieee/stages.
 
-The wide Gaussian control is an exploratory scale check. The earlier width search in reference/legacy_scale_width_search.csv targeted the median ratio of the original fields' mean absolute SHAP contributions (graph relative to tabular). Linear interpolation between the 512- and 768-column probes at the target of 0.627 gave 703 columns after rounding. The current analysis keeps this width fixed. In reference/scale.csv, share is the sum of absolute SHAP contributions for the added coordinates divided by the sum over all coordinates, pooling 5,000 explanations from each validation scheme. The wide control received 44.6% and the graph coordinates 39.5% in that single comparison. For the separate 20-refit analysis, use reference/context_by_seed.csv.
+The wide Gaussian control is an exploratory scale check. The earlier width search in reference/scale_width_search.csv targeted the median ratio of the original fields' mean absolute SHAP contributions (graph relative to tabular). Linear interpolation between the 512- and 768-column probes at the target of 0.627 gave 703 columns after rounding. The current analysis keeps this width fixed. In reference/scale.csv, share is the sum of absolute SHAP contributions for the added coordinates divided by the sum over all coordinates, pooling 5,000 explanations from each validation scheme. The wide control received 44.6% and the graph coordinates 39.5% in that single comparison. For the separate 20-refit analysis, use reference/context_by_seed.csv.
 
 ### Successive temporal cutoffs and importance weighting
 
@@ -75,4 +77,4 @@ The public reference files contain per-fit metrics, numbers of reassigned links,
 
     python -c "import sys,pandas as pd; sys.path.insert(0,'scripts'); from report_chronological import render; print(render(pd.read_csv('reference/rolling_fits.csv')),end='')"
 
-The [Elliptic refitting experiment](elliptic_refits/) provides the training code, matched seed-pair estimates and comparison with IEEE-CIS for Table 7.
+The [Elliptic refitting experiment](elliptic_refits/) provides the training code, matched seed-pair estimates and comparison with IEEE-CIS for Table 8.

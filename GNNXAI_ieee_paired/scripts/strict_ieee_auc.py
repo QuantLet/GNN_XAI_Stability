@@ -85,9 +85,9 @@ def summarize(primary, stages, cats):
 
 
 def write_table(result, path):
-    labels = ['Graph minus tabular', 'Graph minus Gaussian', 'Gaussian minus tabular',
-              'CatBoost: graph minus tabular', 'Earlier minus same-period graph',
-              'Earlier graph minus tabular', 'Same-period graph minus tabular']
+    labels = ['Hybrid minus Tabular', 'Hybrid minus Gaussian', 'Gaussian minus Tabular',
+              'CatBoost: hybrid minus Tabular', 'Earlier minus same-period hybrid',
+              'Earlier hybrid minus Tabular', 'Same-period hybrid minus Tabular']
     lines = [r'\begin{tabular}{lrr}', r'\toprule',
              r'AUC contrast & Difference & Simultaneous 95\% interval \\', r'\midrule']
     for idx, (row, label) in enumerate(zip(result.itertuples(), labels)):

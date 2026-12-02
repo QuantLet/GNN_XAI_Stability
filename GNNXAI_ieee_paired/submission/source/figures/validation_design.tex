@@ -1,26 +1,45 @@
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,
-  cell/.style={rounded corners=2pt,draw=black!38,line width=.45pt,
-               minimum width=5.35cm,minimum height=.62cm,inner sep=2pt},
-  columnhead/.style={font=\sffamily\bfseries,align=center,text=black!88},
-  link/.style={<->,>=stealth,line width=.85pt,draw=black!65}]
-  \node[columnhead] at (0,0) {Random holdout};
-  \node[columnhead] at (7.25,0) {Forward-time holdout};
-  \node[font=\sffamily\footnotesize] at (0,-.48) {Stratify payments by fraud status};
-  \node[font=\sffamily\footnotesize] at (7.25,-.48) {Train on earlier payments, evaluate on later ones};
+    labeltext/.style={anchor=west,inner sep=0pt},
+    detail/.style={labeltext,font=\sffamily\footnotesize}]
+  \definecolor{holdout}{RGB}{41,85,111}
+  \definecolor{training}{RGB}{228,231,232}
+  \node[labeltext,font=\sffamily\bfseries] at (0,0) {Validation split};
+  \fill[training,draw=black!35] (7.25,-.09) rectangle +(0.24,.18);
+  \node[detail] at (7.60,0) {Training (70\%)};
+  \fill[holdout] (10.05,-.09) rectangle +(0.24,.18);
+  \node[detail] at (10.40,0) {Holdout (30\%)};
 
-  \foreach \y/\name/\fillcolor in {
-    -1.19/Transaction fields/black!4,
-    -2.04/Transaction fields + GraphSAGE/blue!7,
-    -2.89/Transaction fields + Gaussian control/black!4}{
-    \node[cell,fill=\fillcolor] (left) at (0,\y) {\name};
-    \node[cell,fill=\fillcolor] (right) at (7.25,\y) {\name};
-    \draw[link] (left.east) -- (right.west);
-  }
-  \draw[black!35] (-2.68,-3.50) -- (9.93,-3.50);
-  \node[anchor=north west,inner sep=0pt,text width=5.66cm,align=left,
-        font=\sffamily\footnotesize] at (-2.68,-3.80)
-     {\textbf{Across a row}\\[2pt]For each shared feature, compare its SHAP distributions across regimes using JS divergence and Wasserstein distance.};
-  \node[anchor=north west,inner sep=0pt,text width=5.55cm,align=left,
-        font=\sffamily\footnotesize] at (4.38,-3.80)
-     {\textbf{Within a column}\\[2pt]For the same payment, compare each augmented model's feature ranking with the tabular model's ranking.};
+  \node[labeltext] at (0,-.72) {Random};
+  \node[labeltext] at (0,-1.30) {Forward-time};
+  \begin{scope}[shift={(2.65,0)},x=.10cm]
+    \fill[training] (0,-.89) rectangle (100,-.55);
+    % Schematic positions illustrate allocation across time, not observed data.
+    \foreach \i in {1,4,7,8,13,15,19,22,26,29,31,35,40,44,45,
+                     51,53,57,62,66,71,72,76,79,82,87,89,93,96,99}
+      \fill[holdout] (\i,-.89) rectangle +(1,.34);
+    \fill[training] (0,-1.47) rectangle (70,-1.13);
+    \fill[holdout] (70,-1.47) rectangle (100,-1.13);
+    \draw[black!50,->,>=stealth] (0,-1.65) -- (100,-1.65);
+  \end{scope}
+  \node[detail] at (2.65,-1.92) {Earlier payments};
+  \node[anchor=east,inner sep=0pt,font=\sffamily\footnotesize] at (12.65,-1.92) {Later payments};
+
+  \node[labeltext,font=\sffamily\bfseries] at (0,-2.58) {XGBoost inputs in each split};
+  \node[detail] at (0,-3.02) {Transaction fields alone};
+  \node[detail] at (4.00,-3.02) {Fields + GraphSAGE features};
+  \node[detail] at (8.52,-3.02) {Fields + Gaussian features};
+  \draw[black!30] (0,-3.42) -- (12.65,-3.42);
+
+  \node[anchor=north west,inner sep=0pt,text width=5.95cm,align=left,
+        font=\sffamily\footnotesize] at (0,-3.68)
+    {\textbf{Across splits: distribution shift}\\[3pt]
+     For each model, compare each field's SHAP distribution between holdouts using JS divergence and Wasserstein distance.};
+  \node[anchor=north west,inner sep=0pt,text width=5.95cm,align=left,
+        font=\sffamily\footnotesize] at (6.70,-3.68)
+    {\textbf{Within a split: agreement on a payment}\\[3pt]
+     For the same held-out payment, compare the leading fields in each augmented model with those in the tabular model.};
+  \draw[black!30] (0,-5.82) -- (12.65,-5.82);
+  \node[labeltext,font=\sffamily\bfseries] at (0,-6.17) {CatBoost predictive check on the forward-time holdout};
+  \node[detail] at (0,-6.62) {Fit once on transaction fields alone and once with graph features added.};
+  \node[detail] at (0,-7.00) {Compare fraud predictions on the same later payments.};
 \end{tikzpicture}
