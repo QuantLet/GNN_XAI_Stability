@@ -27,12 +27,12 @@ The first command after installation checks the primary Jensen-Shannon contrast 
 | 2: attribution scales | `wasserstein_by_seed.csv`, `context_by_seed.csv` |
 | 3: paired marginal and local comparisons | `paired.csv`, `intervals.csv` |
 | 4: shorter feature lists | `shortlists_by_seed.csv` |
-| 5: separate-period training | `stage_results.csv`, `stage_blocks.csv`, `stage_intervals.csv` |
-| 6: paired AUC contrasts | `context_by_seed.csv`, `stage_block_draws.csv`, `cat_auc_block_draws.csv` |
-| 7: successive temporal cutoffs | `rolling_fits.csv`, `rolling_auc_contrasts.csv`, `rolling_updates.csv` |
-| 8: fixed-training refits | `elliptic_refits/reference/seed_pairs.csv`, `elliptic_refits/ieee_reference/graph_pairs.csv` |
+| 5: fixed-training refits | `elliptic_refits/reference/seed_pairs.csv`, `elliptic_refits/ieee_reference/graph_pairs.csv` |
+| B1: separate-period training | `stage_results.csv`, `stage_blocks.csv`, `stage_intervals.csv` |
+| B2: paired AUC contrasts | `context_by_seed.csv`, `stage_block_draws.csv`, `cat_auc_block_draws.csv` |
+| B3: successive temporal cutoffs | `rolling_fits.csv`, `rolling_auc_contrasts.csv`, `rolling_updates.csv` |
 
-Tables 1 and 9 describe the experimental design and interpretation of the diagnostics. They contain no additional estimated results. File names in the table are relative to `GNNXAI_ieee_paired/reference/`, except for the explicitly named Elliptic paths.
+Tables 1 and 6 describe the experimental design and interpretation of the diagnostics. They contain no additional estimated results. File names in the table are relative to `GNNXAI_ieee_paired/reference/`, except for the explicitly named Elliptic paths.
 
 The scale reversal is evaluated on IEEE-CIS. Elliptic extends the fixed-training refit comparison. At the Elliptic cutoff there are no eligible historical-to-later graph edges; the later transactions receive the learned transformation of their own fields. Intervals over training seeds are conditional on the evaluated transactions; the predictive day-block intervals are conditional on the fitted models.
 

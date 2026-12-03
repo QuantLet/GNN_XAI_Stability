@@ -37,9 +37,5 @@
   \node[anchor=north west,inner sep=0pt,text width=5.95cm,align=left,
         font=\sffamily\footnotesize] at (6.70,-3.68)
     {\textbf{Within a split: agreement on a payment}\\[3pt]
-     For the same held-out payment, compare the leading fields in each augmented model with those in the tabular model.};
-  \draw[black!30] (0,-5.82) -- (12.65,-5.82);
-  \node[labeltext,font=\sffamily\bfseries] at (0,-6.17) {CatBoost predictive check on the forward-time holdout};
-  \node[detail] at (0,-6.62) {Fit once on transaction fields alone and once with graph features added.};
-  \node[detail] at (0,-7.00) {Compare fraud predictions on the same later payments.};
+     For the same held-out payment, compare leading fields across model configurations or fixed-training refits.};
 \end{tikzpicture}

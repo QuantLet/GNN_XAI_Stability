@@ -1,4 +1,4 @@
-"""Reproduce manuscript Tables 2--8 from deposited aggregate results.
+"""Reproduce manuscript Tables 2--5 and B1--B3 from deposited aggregate results.
 
 This checks reporting from the saved results. Fresh model training and raw-data
 checks are separate commands documented in README.md.
@@ -98,7 +98,7 @@ def main(output):
     figs.mkdir(exist_ok=True)
     plot_estimates(paired,seed_frame(ref/'plot_comparisons_by_seed.csv'),figs)
     write_scale_figure(scale,figs)
-    print(f'Tables 2--8 match the manuscript. Tables and three figures written to {output}')
+    print(f'Tables 2--5 and B1--B3 match the manuscript. Tables and three figures written to {output}')
 
 
 if __name__ == '__main__':
